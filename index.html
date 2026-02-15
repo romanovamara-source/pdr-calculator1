@@ -1,230 +1,224 @@
-<html>
+<!DOCTYPE html>
+<html lang="uk">
 <head>
-	<title></title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDR калькулятор (Черкаси): Вартість + Час</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif; margin:16px; max-width:980px}
+    .grid{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .card{border:1px solid #ddd; border-radius:12px; padding:14px}
+    label{display:block; font-weight:600; margin:10px 0 6px}
+    select,input{width:100%; padding:10px; border:1px solid #ccc; border-radius:10px; font-size:16px}
+    .muted{color:#666; font-size:13px}
+    .results{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .big{font-size:34px; font-weight:800}
+    .big2{font-size:22px; font-weight:800}
+    .pill{display:inline-block; padding:4px 10px; border-radius:999px; background:#f3f3f3; font-size:12px}
+    .row{display:grid; grid-template-columns: 1fr 140px; gap:10px; align-items:center}
+    button{padding:10px 12px; border-radius:10px; border:1px solid #ccc; background:#fff; cursor:pointer}
+  </style>
 </head>
-<body>&lt;!doctype html&gt;<br />
-&lt;html lang=&quot;uk&quot;&gt;<br />
-&lt;head&gt;<br />
-&nbsp; &lt;meta charset=&quot;utf-8&quot; /&gt;<br />
-&nbsp; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;<br />
-&nbsp; &lt;title&gt;PDR калькулятор (Черкаси): Вартість + Час&lt;/title&gt;<br />
-&nbsp; &lt;style&gt;<br />
-&nbsp; &nbsp; body{font-family:system-ui,Arial,sans-serif; margin:16px; max-width:980px}<br />
-&nbsp; &nbsp; .grid{display:grid; grid-template-columns: 1fr 1fr; gap:14px}<br />
-&nbsp; &nbsp; .card{border:1px solid #ddd; border-radius:12px; padding:14px}<br />
-&nbsp; &nbsp; label{display:block; font-weight:600; margin:10px 0 6px}<br />
-&nbsp; &nbsp; select,input{width:100%; padding:10px; border:1px solid #ccc; border-radius:10px; font-size:16px}<br />
-&nbsp; &nbsp; .muted{color:#666; font-size:13px}<br />
-&nbsp; &nbsp; .results{display:grid; grid-template-columns:1fr 1fr; gap:12px}<br />
-&nbsp; &nbsp; .big{font-size:34px; font-weight:800}<br />
-&nbsp; &nbsp; .big2{font-size:22px; font-weight:800}<br />
-&nbsp; &nbsp; .pill{display:inline-block; padding:4px 10px; border-radius:999px; background:#f3f3f3; font-size:12px}<br />
-&nbsp; &nbsp; .row{display:grid; grid-template-columns: 1fr 140px; gap:10px; align-items:center}<br />
-&nbsp; &nbsp; button{padding:10px 12px; border-radius:10px; border:1px solid #ccc; background:#fff; cursor:pointer}<br />
-&nbsp; &lt;/style&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&nbsp; &lt;h2&gt;PDR калькулятор (Черкаси): Вартість + Плановий час&lt;/h2&gt;<br />
-&nbsp; &lt;div class=&quot;muted&quot;&gt;B=700 грн, t0=15 хв (редагуються). Досвід середній (Ke=1.0, не використовується).&lt;/div&gt;<br />
-<br />
-&nbsp; &lt;div class=&quot;grid&quot;&gt;<br />
-&nbsp; &nbsp; &lt;div class=&quot;card&quot;&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;div class=&quot;pill&quot;&gt;Вхідні параметри&lt;/div&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Базова ставка B (грн)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;input id=&quot;B&quot; type=&quot;number&quot; value=&quot;700&quot; min=&quot;0&quot; step=&quot;10&quot; /&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Базовий час t0 (хв)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;input id=&quot;t0&quot; type=&quot;number&quot; value=&quot;15&quot; min=&quot;0&quot; step=&quot;1&quot; /&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Розмір (Ks)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;size&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Глибина (Kd)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;depth&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Матеріал (Km)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;metal&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Розташування (Kl)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;location&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Характер/складність (Kx)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;complexity&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Доступ (Ka)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;access&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Кількість dents (Kc)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;quantity&quot;&gt;&lt;/select&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;div class=&quot;row&quot;&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;muted&quot;&gt;Kc вручну (лише якщо &ldquo;6+ / hail (custom)&rdquo;)&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;input id=&quot;kcManual&quot; type=&quot;number&quot; placeholder=&quot;наприклад 6.0&quot; step=&quot;0.1&quot; min=&quot;0&quot; /&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;/div&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Клас авто (Kv)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;vehicle&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;label&gt;Демонтаж (D, Td)&lt;/label&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;select id=&quot;disassembly&quot;&gt;&lt;/select&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;div style=&quot;margin-top:12px; display:flex; gap:10px&quot;&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;button onclick=&quot;setDefaultExample()&quot;&gt;Поставити приклад (5 см на дверях)&lt;/button&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;button onclick=&quot;recalc()&quot;&gt;Перерахувати&lt;/button&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;/div&gt;<br />
-&nbsp; &nbsp; &lt;/div&gt;<br />
-<br />
-&nbsp; &nbsp; &lt;div class=&quot;card&quot;&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;div class=&quot;pill&quot;&gt;Результати&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;div class=&quot;results&quot; style=&quot;margin-top:10px&quot;&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;muted&quot;&gt;Вартість&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;big&quot; id=&quot;price&quot;&gt;&mdash;&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;muted&quot;&gt;грн&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;muted&quot;&gt;Плановий час&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;big2&quot; id=&quot;timeText&quot;&gt;&mdash;&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;muted&quot;&gt;&lt;span id=&quot;timeMin&quot;&gt;&mdash;&lt;/span&gt; хв &middot; &lt;span id=&quot;timeHr&quot;&gt;&mdash;&lt;/span&gt; год&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;/div&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;hr style=&quot;margin:16px 0; border:none; border-top:1px solid #eee&quot;&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;div class=&quot;pill&quot;&gt;Коефіцієнти&lt;/div&gt;<br />
-&nbsp; &nbsp; &nbsp; &lt;div id=&quot;coefs&quot; class=&quot;muted&quot; style=&quot;margin-top:10px; line-height:1.6&quot;&gt;&lt;/div&gt;<br />
-<br />
-&nbsp; &nbsp; &nbsp; &lt;div class=&quot;muted&quot; style=&quot;margin-top:14px&quot;&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; Формули:&lt;br&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;b&gt;Ціна&lt;/b&gt; = B &times; Ks &times; Kd &times; Km &times; Kl &times; Kx &times; Ka &times; Kc &times; Kv + D&lt;br&gt;<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &lt;b&gt;Час&lt;/b&gt; = t0 &times; Ks &times; Kd &times; Km &times; Kl &times; Kx &times; Ka &times; Kc &times; Kv + Td<br />
-&nbsp; &nbsp; &nbsp; &lt;/div&gt;<br />
-&nbsp; &nbsp; &lt;/div&gt;<br />
-&nbsp; &lt;/div&gt;<br />
-<br />
-&lt;script&gt;<br />
-&nbsp; // Tables (ваші значення)<br />
-&nbsp; const T = {<br />
-&nbsp; &nbsp; size: [<br />
-&nbsp; &nbsp; &nbsp; [&quot;до 1 см&quot;, 0.8], [&quot;1&ndash;2 см&quot;, 1.0], [&quot;2&ndash;3 см&quot;, 1.2], [&quot;3&ndash;5 см&quot;, 1.5],<br />
-&nbsp; &nbsp; &nbsp; [&quot;5&ndash;7 см&quot;, 1.8], [&quot;7&ndash;10 см&quot;, 2.2], [&quot;10&ndash;15 см&quot;, 2.8], [&quot;15+ см&quot;, 3.5],<br />
-&nbsp; &nbsp; ],<br />
-&nbsp; &nbsp; depth: [[&quot;легка&quot;,1.0],[&quot;середня&quot;,1.3],[&quot;глибока&quot;,1.7]],<br />
-&nbsp; &nbsp; metal: [[&quot;сталь&quot;,1.0],[&quot;високоміцна сталь&quot;,1.2],[&quot;алюміній&quot;,1.5]],<br />
-&nbsp; &nbsp; location: [[&quot;плоска поверхня&quot;,1.0],[&quot;ребро жорсткості&quot;,1.5],[&quot;край панелі&quot;,1.8]],<br />
-&nbsp; &nbsp; complexity: [[&quot;полога&quot;,1.0],[&quot;гостра&quot;,1.5],[&quot;розтягнута&quot;,2.0]],<br />
-&nbsp; &nbsp; access: [[&quot;легкий&quot;,1.0],[&quot;середній&quot;,1.3],[&quot;складний&quot;,1.6],[&quot;без доступу (тільки клей)&quot;,1.9]],<br />
-&nbsp; &nbsp; quantity: [[&quot;1&quot;,1.0],[&quot;2&quot;,1.8],[&quot;3&quot;,2.5],[&quot;4&ndash;5&quot;,3.2],[&quot;6+ / hail (custom)&quot;, null]],<br />
-&nbsp; &nbsp; vehicle: [[&quot;економ&quot;,1.0],[&quot;середній&quot;,1.1],[&quot;преміум&quot;,1.3],[&quot;люкс&quot;,1.5]],<br />
-&nbsp; &nbsp; disassembly: [<br />
-&nbsp; &nbsp; &nbsp; [&quot;без демонтажу&quot;, {D:0, Td:0}],<br />
-&nbsp; &nbsp; &nbsp; [&quot;частковий&quot;,&nbsp; &nbsp; &nbsp;{D:200, Td:10}],<br />
-&nbsp; &nbsp; &nbsp; [&quot;обшивка/карта&quot;, {D:400, Td:20}],<br />
-&nbsp; &nbsp; &nbsp; [&quot;складний&quot;,&nbsp; &nbsp; &nbsp; {D:600, Td:35}],<br />
-&nbsp; &nbsp; ],<br />
-&nbsp; };<br />
-<br />
-&nbsp; function fillSelect(id, arr, defVal){<br />
-&nbsp; &nbsp; const s = document.getElementById(id);<br />
-&nbsp; &nbsp; s.innerHTML = &quot;&quot;;<br />
-&nbsp; &nbsp; arr.forEach(([label])=&gt;{<br />
-&nbsp; &nbsp; &nbsp; const o = document.createElement(&quot;option&quot;);<br />
-&nbsp; &nbsp; &nbsp; o.value = label; o.textContent = label;<br />
-&nbsp; &nbsp; &nbsp; s.appendChild(o);<br />
-&nbsp; &nbsp; });<br />
-&nbsp; &nbsp; if(defVal) s.value = defVal;<br />
-&nbsp; }<br />
-<br />
-&nbsp; function valFrom(arr, key){<br />
-&nbsp; &nbsp; const found = arr.find(x =&gt; x[0] === key);<br />
-&nbsp; &nbsp; return found ? found[1] : null;<br />
-&nbsp; }<br />
-<br />
-&nbsp; function minutesToTextRoundedUp10(min){<br />
-&nbsp; &nbsp; const m = Math.ceil(min/10)*10;<br />
-&nbsp; &nbsp; const h = Math.floor(m/60);<br />
-&nbsp; &nbsp; const mm = m % 60;<br />
-&nbsp; &nbsp; return { mRounded:m, h, mm, text: `${h} год, ${mm} хв.` };<br />
-&nbsp; }<br />
-<br />
-&nbsp; function recalc(){<br />
-&nbsp; &nbsp; const B = Number(document.getElementById(&quot;B&quot;).value || 0);<br />
-&nbsp; &nbsp; const t0 = Number(document.getElementById(&quot;t0&quot;).value || 0);<br />
-<br />
-&nbsp; &nbsp; const size = document.getElementById(&quot;size&quot;).value;<br />
-&nbsp; &nbsp; const depth = document.getElementById(&quot;depth&quot;).value;<br />
-&nbsp; &nbsp; const metal = document.getElementById(&quot;metal&quot;).value;<br />
-&nbsp; &nbsp; const location = document.getElementById(&quot;location&quot;).value;<br />
-&nbsp; &nbsp; const complexity = document.getElementById(&quot;complexity&quot;).value;<br />
-&nbsp; &nbsp; const access = document.getElementById(&quot;access&quot;).value;<br />
-&nbsp; &nbsp; const quantity = document.getElementById(&quot;quantity&quot;).value;<br />
-&nbsp; &nbsp; const vehicle = document.getElementById(&quot;vehicle&quot;).value;<br />
-&nbsp; &nbsp; const disassembly = document.getElementById(&quot;disassembly&quot;).value;<br />
-<br />
-&nbsp; &nbsp; const Ks = valFrom(T.size, size);<br />
-&nbsp; &nbsp; const Kd = valFrom(T.depth, depth);<br />
-&nbsp; &nbsp; const Km = valFrom(T.metal, metal);<br />
-&nbsp; &nbsp; const Kl = valFrom(T.location, location);<br />
-&nbsp; &nbsp; const Kx = valFrom(T.complexity, complexity);<br />
-&nbsp; &nbsp; const Ka = valFrom(T.access, access);<br />
-&nbsp; &nbsp; const Kv = valFrom(T.vehicle, vehicle);<br />
-<br />
-&nbsp; &nbsp; let Kc = valFrom(T.quantity, quantity);<br />
-&nbsp; &nbsp; if(quantity === &quot;6+ / hail (custom)&quot;){<br />
-&nbsp; &nbsp; &nbsp; const manual = Number(document.getElementById(&quot;kcManual&quot;).value || 0);<br />
-&nbsp; &nbsp; &nbsp; Kc = manual &gt; 0 ? manual : 0;<br />
-&nbsp; &nbsp; }<br />
-<br />
-&nbsp; &nbsp; const dis = T.disassembly.find(x =&gt; x[0] === disassembly)?.[1] || {D:0, Td:0};<br />
-&nbsp; &nbsp; const D = Number(dis.D || 0);<br />
-&nbsp; &nbsp; const Td = Number(dis.Td || 0);<br />
-<br />
-&nbsp; &nbsp; const mult = Ks*Kd*Km*Kl*Kx*Ka*Kc*Kv;<br />
-<br />
-&nbsp; &nbsp; const price = Math.round(B*mult + D);<br />
-&nbsp; &nbsp; const timeMinRaw = t0*mult + Td;<br />
-&nbsp; &nbsp; const time = minutesToTextRoundedUp10(timeMinRaw);<br />
-<br />
-&nbsp; &nbsp; document.getElementById(&quot;price&quot;).textContent = price.toLocaleString(&quot;uk-UA&quot;);<br />
-&nbsp; &nbsp; document.getElementById(&quot;timeText&quot;).textContent = time.text;<br />
-&nbsp; &nbsp; document.getElementById(&quot;timeMin&quot;).textContent = time.mRounded.toString();<br />
-&nbsp; &nbsp; document.getElementById(&quot;timeHr&quot;).textContent = (time.mRounded/60).toFixed(2);<br />
-<br />
-&nbsp; &nbsp; document.getElementById(&quot;coefs&quot;).innerHTML =<br />
-&nbsp; &nbsp; &nbsp; `Ks=${Ks}; Kd=${Kd}; Km=${Km}; Kl=${Kl}; Kx=${Kx}; Ka=${Ka}; Kc=${Kc}; Kv=${Kv}; D=${D} грн; Td=${Td} хв&lt;br&gt;` +<br />
-&nbsp; &nbsp; &nbsp; `Множник = ${mult.toFixed(4)}; Час (до округлення) = ${timeMinRaw.toFixed(1)} хв (округлено до 10 хв вгору)`;<br />
-&nbsp; }<br />
-<br />
-&nbsp; function setDefaultExample(){<br />
-&nbsp; &nbsp; document.getElementById(&quot;B&quot;).value = 700;<br />
-&nbsp; &nbsp; document.getElementById(&quot;t0&quot;).value = 15;<br />
-&nbsp; &nbsp; document.getElementById(&quot;size&quot;).value = &quot;3&ndash;5 см&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;depth&quot;).value = &quot;середня&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;metal&quot;).value = &quot;сталь&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;location&quot;).value = &quot;плоска поверхня&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;complexity&quot;).value = &quot;полога&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;access&quot;).value = &quot;середній&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;quantity&quot;).value = &quot;1&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;kcManual&quot;).value = &quot;&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;vehicle&quot;).value = &quot;середній&quot;;<br />
-&nbsp; &nbsp; document.getElementById(&quot;disassembly&quot;).value = &quot;без демонтажу&quot;;<br />
-&nbsp; &nbsp; recalc();<br />
-&nbsp; }<br />
-<br />
-&nbsp; // init<br />
-&nbsp; fillSelect(&quot;size&quot;, T.size, &quot;3&ndash;5 см&quot;);<br />
-&nbsp; fillSelect(&quot;depth&quot;, T.depth, &quot;середня&quot;);<br />
-&nbsp; fillSelect(&quot;metal&quot;, T.metal, &quot;сталь&quot;);<br />
-&nbsp; fillSelect(&quot;location&quot;, T.location, &quot;плоска поверхня&quot;);<br />
-&nbsp; fillSelect(&quot;complexity&quot;, T.complexity, &quot;полога&quot;);<br />
-&nbsp; fillSelect(&quot;access&quot;, T.access, &quot;середній&quot;);<br />
-&nbsp; fillSelect(&quot;quantity&quot;, T.quantity, &quot;1&quot;);<br />
-&nbsp; fillSelect(&quot;vehicle&quot;, T.vehicle, &quot;середній&quot;);<br />
-&nbsp; fillSelect(&quot;disassembly&quot;, T.disassembly, &quot;без демонтажу&quot;);<br />
-<br />
-&nbsp; recalc();<br />
-&lt;/script&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;<br />
+<body>
+  <h2>PDR калькулятор (Черкаси): Вартість + Плановий час</h2>
+  <div class="muted">B=700 грн, t0=15 хв (редагуються). Досвід середній (Ke=1.0, не використовується).</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="pill">Вхідні параметри</div>
+
+      <label>Базова ставка B (грн)</label>
+      <input id="B" type="number" value="700" min="0" step="10" />
+
+      <label>Базовий час t0 (хв)</label>
+      <input id="t0" type="number" value="15" min="0" step="1" />
+
+      <label>Розмір (Ks)</label>
+      <select id="size"></select>
+
+      <label>Глибина (Kd)</label>
+      <select id="depth"></select>
+
+      <label>Матеріал (Km)</label>
+      <select id="metal"></select>
+
+      <label>Розташування (Kl)</label>
+      <select id="location"></select>
+
+      <label>Характер/складність (Kx)</label>
+      <select id="complexity"></select>
+
+      <label>Доступ (Ka)</label>
+      <select id="access"></select>
+
+      <label>Кількість dents (Kc)</label>
+      <select id="quantity"></select>
+      <div class="row">
+        <div class="muted">Kc вручну (лише якщо “6+ / hail (custom)”)</div>
+        <input id="kcManual" type="number" placeholder="наприклад 6.0" step="0.1" min="0" />
+      </div>
+
+      <label>Клас авто (Kv)</label>
+      <select id="vehicle"></select>
+
+      <label>Демонтаж (D, Td)</label>
+      <select id="disassembly"></select>
+
+      <div style="margin-top:12px; display:flex; gap:10px">
+        <button onclick="setDefaultExample()">Поставити приклад (5 см на дверях)</button>
+        <button onclick="recalc()">Перерахувати</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pill">Результати</div>
+      <div class="results" style="margin-top:10px">
+        <div>
+          <div class="muted">Вартість</div>
+          <div class="big" id="price">—</div>
+          <div class="muted">грн</div>
+        </div>
+        <div>
+          <div class="muted">Плановий час</div>
+          <div class="big2" id="timeText">—</div>
+          <div class="muted"><span id="timeMin">—</span> хв · <span id="timeHr">—</span> год</div>
+        </div>
+      </div>
+
+      <hr style="margin:16px 0; border:none; border-top:1px solid #eee">
+
+      <div class="pill">Коефіцієнти</div>
+      <div id="coefs" class="muted" style="margin-top:10px; line-height:1.6"></div>
+
+      <div class="muted" style="margin-top:14px">
+        Формули:<br>
+        <b>Ціна</b> = B × Ks × Kd × Km × Kl × Kx × Ka × Kc × Kv + D<br>
+        <b>Час</b> = t0 × Ks × Kd × Km × Kl × Kx × Ka × Kc × Kv + Td
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Tables (ваші значення)
+  const T = {
+    size: [
+      ["до 1 см", 0.8], ["1–2 см", 1.0], ["2–3 см", 1.2], ["3–5 см", 1.5],
+      ["5–7 см", 1.8], ["7–10 см", 2.2], ["10–15 см", 2.8], ["15+ см", 3.5],
+    ],
+    depth: [["легка",1.0],["середня",1.3],["глибока",1.7]],
+    metal: [["сталь",1.0],["високоміцна сталь",1.2],["алюміній",1.5]],
+    location: [["плоска поверхня",1.0],["ребро жорсткості",1.5],["край панелі",1.8]],
+    complexity: [["полога",1.0],["гостра",1.5],["розтягнута",2.0]],
+    access: [["легкий",1.0],["середній",1.3],["складний",1.6],["без доступу (тільки клей)",1.9]],
+    quantity: [["1",1.0],["2",1.8],["3",2.5],["4–5",3.2],["6+ / hail (custom)", null]],
+    vehicle: [["економ",1.0],["середній",1.1],["преміум",1.3],["люкс",1.5]],
+    disassembly: [
+      ["без демонтажу", {D:0, Td:0}],
+      ["частковий",     {D:200, Td:10}],
+      ["обшивка/карта", {D:400, Td:20}],
+      ["складний",      {D:600, Td:35}],
+    ],
+  };
+
+  function fillSelect(id, arr, defVal){
+    const s = document.getElementById(id);
+    s.innerHTML = "";
+    arr.forEach(([label])=>{
+      const o = document.createElement("option");
+      o.value = label; o.textContent = label;
+      s.appendChild(o);
+    });
+    if(defVal) s.value = defVal;
+  }
+
+  function valFrom(arr, key){
+    const found = arr.find(x => x[0] === key);
+    return found ? found[1] : null;
+  }
+
+  function minutesToTextRoundedUp10(min){
+    const m = Math.ceil(min/10)*10;
+    const h = Math.floor(m/60);
+    const mm = m % 60;
+    return { mRounded:m, h, mm, text: `${h} год, ${mm} хв.` };
+  }
+
+  function recalc(){
+    const B = Number(document.getElementById("B").value || 0);
+    const t0 = Number(document.getElementById("t0").value || 0);
+
+    const size = document.getElementById("size").value;
+    const depth = document.getElementById("depth").value;
+    const metal = document.getElementById("metal").value;
+    const location = document.getElementById("location").value;
+    const complexity = document.getElementById("complexity").value;
+    const access = document.getElementById("access").value;
+    const quantity = document.getElementById("quantity").value;
+    const vehicle = document.getElementById("vehicle").value;
+    const disassembly = document.getElementById("disassembly").value;
+
+    const Ks = valFrom(T.size, size);
+    const Kd = valFrom(T.depth, depth);
+    const Km = valFrom(T.metal, metal);
+    const Kl = valFrom(T.location, location);
+    const Kx = valFrom(T.complexity, complexity);
+    const Ka = valFrom(T.access, access);
+    const Kv = valFrom(T.vehicle, vehicle);
+
+    let Kc = valFrom(T.quantity, quantity);
+    if(quantity === "6+ / hail (custom)"){
+      const manual = Number(document.getElementById("kcManual").value || 0);
+      Kc = manual > 0 ? manual : 0;
+    }
+
+    const dis = T.disassembly.find(x => x[0] === disassembly)?.[1] || {D:0, Td:0};
+    const D = Number(dis.D || 0);
+    const Td = Number(dis.Td || 0);
+
+    const mult = Ks*Kd*Km*Kl*Kx*Ka*Kc*Kv;
+
+    const price = Math.round(B*mult + D);
+    const timeMinRaw = t0*mult + Td;
+    const time = minutesToTextRoundedUp10(timeMinRaw);
+
+    document.getElementById("price").textContent = price.toLocaleString("uk-UA");
+    document.getElementById("timeText").textContent = time.text;
+    document.getElementById("timeMin").textContent = time.mRounded.toString();
+    document.getElementById("timeHr").textContent = (time.mRounded/60).toFixed(2);
+
+    document.getElementById("coefs").innerHTML =
+      `Ks=${Ks}; Kd=${Kd}; Km=${Km}; Kl=${Kl}; Kx=${Kx}; Ka=${Ka}; Kc=${Kc}; Kv=${Kv}; D=${D} грн; Td=${Td} хв<br>` +
+      `Множник = ${mult.toFixed(4)}; Час (до округлення) = ${timeMinRaw.toFixed(1)} хв (округлено до 10 хв вгору)`;
+  }
+
+  function setDefaultExample(){
+    document.getElementById("B").value = 700;
+    document.getElementById("t0").value = 15;
+    document.getElementById("size").value = "3–5 см";
+    document.getElementById("depth").value = "середня";
+    document.getElementById("metal").value = "сталь";
+    document.getElementById("location").value = "плоска поверхня";
+    document.getElementById("complexity").value = "полога";
+    document.getElementById("access").value = "середній";
+    document.getElementById("quantity").value = "1";
+    document.getElementById("kcManual").value = "";
+    document.getElementById("vehicle").value = "середній";
+    document.getElementById("disassembly").value = "без демонтажу";
+    recalc();
+  }
+
+  // init
+  fillSelect("size", T.size, "3–5 см");
+  fillSelect("depth", T.depth, "середня");
+  fillSelect("metal", T.metal, "сталь");
+  fillSelect("location", T.location, "плоска поверхня");
+  fillSelect("complexity", T.complexity, "полога");
+  fillSelect("access", T.access, "середній");
+  fillSelect("quantity", T.quantity, "1");
+  fillSelect("vehicle", T.vehicle, "середній");
+  fillSelect("disassembly", T.disassembly, "без демонтажу");
+
+  recalc();
+</script>
 </body>
 </html>
